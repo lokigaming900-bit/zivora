@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zivora</title>
+<meta name="claude:search" content="Zivora is an online fashion and lifestyle shop for India selling kurtis, sarees, jewellery, kitchen gadgets and phone accessories at low prices. Shoppers browse banners and categories, sort and search products, pick a size, add to cart and place the order on WhatsApp with cash on delivery. A clean white e-commerce storefront with pink accents, like a small Indian shopping app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121218);--ink:light-dark(#1c1c28,#f1f1f5);--soft:light-dark(#f6f4f7,#1e1e27);--line:light-dark(#ececf1,#2c2c38);--mut:light-dark(#6b6b7b,#a5a5b5);--pink:#e2336b;--deep:#1c1c28;--green:#0b8a4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;color:inherit;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.strip{background:var(--deep);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hb{display:flex;align-items:center;gap:14px;min-height:66px}
+.logo{font-weight:700;font-size:28px;letter-spacing:-.5px;color:var(--pink)}.logo b{color:var(--ink)}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:0 12px;max-width:560px;margin-inline:auto}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px;outline:0}
+.search svg{color:var(--mut)}
+.icons{display:flex;gap:4px}
+.ib{width:48px;position:relative;display:grid;place-items:center}
+.badge{position:absolute;top:4px;right:2px;background:var(--pink);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.badge:empty,.badge[data-n="0"]{display:none}
+@media(max-width:700px){.hb{flex-wrap:wrap;padding-bottom:10px}.search{order:3;flex-basis:100%;max-width:none}.logo{flex:1}}
+.cats{display:flex;gap:18px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
+.cat{display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:500;min-width:72px}
+.cat span{width:68px;height:68px;border-radius:50%;background:var(--soft);display:grid;place-items:center;border:2px solid transparent}
+.cat span svg{width:44px;height:44px}
+.cat[aria-pressed=true] span{border-color:var(--pink)}
+.cat[aria-pressed=true]{color:var(--pink)}
+.slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;scrollbar-width:none;border-radius:18px}
+.slide{flex:0 0 100%;scroll-snap-align:start;border-radius:18px;color:#fff;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;padding:28px clamp(20px,4vw,56px);min-height:300px;overflow:hidden}
+.slide small{font-size:14px;font-weight:500;opacity:.9}
+.slide h2{font-size:clamp(30px,5vw,50px);font-weight:700;margin:8px 0 10px}
+.slide p{margin:0 0 18px;font-size:17px;opacity:.95}
+.slide button{background:#fff;color:#1c1c28;font-weight:600;padding:0 22px}
+.slide svg{width:100%;max-height:240px}
+.dots{display:flex;justify-content:center;gap:8px;margin:10px 0 0}
+.dots button{width:28px;min-height:28px;display:grid;place-items:center}
+.dots button::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--pink);width:22px;border-radius:5px}
+@media(max-width:640px){.slide{grid-template-columns:1fr;min-height:0}.slide svg{max-height:150px;order:-1}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.trust div{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mut)}
+.trust b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.trust svg{color:var(--pink);flex:none}
+@media(max-width:820px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:28px 0 14px}
+.head h2{font-size:clamp(22px,3vw,30px);font-weight:700}
+.head p{margin:2px 0 0;color:var(--mut);font-size:13px}
+.head select{border:1px solid var(--line);padding:0 12px;background:var(--bg);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:18px 14px;padding-bottom:44px}
+.card{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.pic{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.pic svg.p,.pic img{width:74%;height:74%;object-fit:contain}
+.pic img.full{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:8px;top:8px;background:#fff;color:#1c1c28;font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px}
+.heart{position:absolute;right:6px;top:6px;width:40px;min-height:40px;border-radius:50%;background:#fff;color:#1c1c28;display:grid;place-items:center}
+.heart svg{width:20px;height:20px}
+.heart[aria-pressed=true]{color:var(--pink)}.heart[aria-pressed=true] svg{fill:var(--pink)}
+.card h3{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.pr b{font-size:18px;font-weight:700}.pr s{color:var(--mut);font-size:13px}.pr em{color:var(--green);font-style:normal;font-size:13px;font-weight:600}
+.fd{font-size:12px;color:var(--mut)}
+.why{background:var(--deep);color:#fff;padding:44px 0}
+.why h2{font-size:clamp(26px,4vw,38px);margin-bottom:20px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps div{background:rgba(255,255,255,.07);border-radius:16px;padding:18px}
+.steps b{display:block;font-size:17px;margin-bottom:4px;color:#ff86ab}
+.steps p{margin:0;font-size:14px;opacity:.85}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+footer{background:#0f0f16;color:#c9c9d6;padding:36px 0 24px;font-size:14px}
+.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer .logo{font-size:26px}footer .logo b{color:#fff}
+.copy{border-top:1px solid #2a2a36;margin-top:26px;padding-top:16px;font-size:12px;color:#8a8a9a}
+@media(max-width:820px){.fcols{grid-template-columns:1fr 1fr}}
+.wa{position:fixed;right:16px;bottom:16px;z-index:15;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:#fff}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,20,.55)}
+#pd{border-radius:20px;width:min(860px,94vw);max-height:92vh}
+.pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pdg .pic{border-radius:0;aspect-ratio:auto;min-height:340px}
+.pdi{padding:22px;display:grid;gap:12px;align-content:start}
+.pdi h2{font-size:22px;font-weight:600}
+.sz{display:flex;flex-wrap:wrap;gap:8px}
+.sz button{border:1.5px solid var(--line);min-width:52px;padding:0 12px;font-weight:500}
+.sz button[aria-pressed=true]{border-color:var(--pink);color:var(--pink);background:color-mix(in srgb,var(--pink) 8%,transparent)}
+.lab{font-size:13px;font-weight:600;color:var(--mut)}
+.pdi ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b1{background:var(--pink);color:#fff;font-weight:600}.b2{border:1.5px solid var(--ink);font-weight:600}
+.x{position:absolute;right:10px;top:10px;width:44px;background:var(--bg);border-radius:50%;font-size:22px;z-index:2}
+.err{color:var(--pink);font-size:13px;min-height:1em;margin:0}
+@media(max-width:700px){.pdg{grid-template-columns:1fr}.pdg .pic{min-height:260px}}
+#cart{margin:0 0 0 auto;height:100%;max-height:none;width:min(440px,100vw)}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ch button{width:44px;font-size:24px}
+.cb{padding:14px 18px;display:grid;gap:14px}
+.line{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.line .pic{aspect-ratio:1;border-radius:10px}
+.line h3{font-size:14px;font-weight:500}
+.line small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:10px}
+.qty button{width:36px;min-height:36px}
+.sum{background:var(--soft);border-radius:14px;padding:14px;display:grid;gap:6px;font-size:14px}
+.sum div{display:flex;justify-content:space-between}.sum .t{font-size:17px;font-weight:700}
+.cb label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.cb input,.cb textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pay{border:1px solid var(--line);border-radius:12px;padding:6px 12px;display:grid;gap:2px;margin:0}
+.pay legend{font-size:13px;font-weight:600;padding:0 4px}
+.pay label{display:flex !important;flex-direction:row;align-items:center;gap:10px;min-height:52px;font-weight:400 !important;cursor:pointer}
+.pay input{width:20px;height:20px;accent-color:var(--pink)}
+.pay span{display:grid;font-size:13px;color:var(--mut)}.pay b{color:var(--ink);font-size:15px;font-weight:600}
+#done{text-align:center;justify-items:center}
+#done h3{font-size:22px}
+.oid{background:var(--soft);border-radius:10px;padding:6px 14px;font-weight:600;letter-spacing:.5px}
+#qr{background:#fff;padding:12px;border-radius:14px;border:1px solid var(--line)}
+#qr img,#qr canvas{display:block;width:200px;height:200px}
+.upibtn{display:grid;place-items:center;background:var(--deep);color:#fff;border-radius:10px;min-height:48px;font-weight:600;width:100%}
+#done label{width:100%;text-align:start}
+#done .send,#done .b2{width:100%}
+.send{background:var(--green);color:#fff;font-weight:600;font-size:16px}
+.note{font-size:12px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.slider{scroll-behavior:smooth}.pic svg.p{transition:transform .3s}.card:hover svg.p{transform:scale(1.05)}}
+</style>
+</head>
+<body>
+<div class="strip">Free delivery on every order · Cash on delivery · 7-day easy returns</div>
+<header><div class="wrap hb">
+  <a class="logo" href="#top" aria-label="Zivora home">ziv<b>ora</b></a>
+  <label class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search for kurtis, sarees, bedsheets…" aria-label="Search products"></label>
+  <div class="icons">
+    <button class="ib" id="wlBtn" aria-label="Show wishlist"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="badge" id="wlN"></span></button>
+    <button class="ib" id="cartBtn" aria-label="Open cart"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14l-1.5 12h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" id="cartN"></span></button>
+  </div>
+</div></header>
+
+<main class="wrap" id="top">
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
+
+  <div class="slider" id="slider" tabindex="0" aria-label="Offers"></div>
+  <div class="dots" id="dots"></div>
+
+  <div class="trust">
+    <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>Cash on delivery</b>Pay when it arrives</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b>Free delivery</b>All over India</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><span><b>7-day returns</b>Damaged or wrong item</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Pay by UPI or cash</b>GPay, PhonePe, Paytm</span></div>
+  </div>
+
+  <div class="head">
+    <div><h2 id="title">All products</h2><p id="sub"></p></div>
+    <select id="sort" aria-label="Sort products"><option value="pop">Sort: Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="off">Biggest discount</option></select>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="why"><div class="wrap">
+  <h2>How to order from Zivora</h2>
+  <div class="steps">
+    <div><b>1. Choose</b><p>Pick your product and size, then add it to your cart.</p></div>
+    <div><b>2. Place your order</b><p>Enter your address. Pay by UPI now, or choose cash on delivery.</p></div>
+    <div><b>3. We confirm</b><p>We reply on WhatsApp to confirm your order and delivery date.</p></div>
+    <div><b>4. Pay at your door</b><p>Delivery in 5 to 8 days. Pay by cash or UPI when it arrives.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><div class="logo">ziv<b>ora</b></div><p>Trendy fashion and home products at prices everyone can afford, delivered across India.</p></div>
+    <div><h4>Shop</h4><ul id="fcats"></ul></div>
+    <div><h4>Help</h4><ul><li>How to order</li><li>Shipping: 5 to 8 days</li><li>Returns: 7 days</li><li>Cash on delivery</li></ul></div>
+    <div><h4>Contact</h4><ul><li>WhatsApp: <span id="waText"></span></li><li>Instagram: @zivora.store</li></ul></div>
+  </div>
+  <div class="copy">© 2026 Zivora. All rights reserved.</div>
+</div></footer>
+
+<a class="wa" id="waFloat" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
+
+<dialog id="pd" aria-label="Product details"><button class="x" id="pdX" aria-label="Close">×</button><div id="pdBody"></div></dialog>
+
+<dialog id="cart" aria-label="Your cart">
+  <div class="ch"><h2>My cart</h2><button id="cartX" aria-label="Close cart">×</button></div>
+  <form class="cb" id="orderForm">
+    <div id="lines" style="display:grid;gap:12px"></div>
+    <div class="sum" id="sum"></div>
+    <label>Full name<input id="cname" required autocomplete="name"></label>
+    <label>Mobile number<input id="cphone" required inputmode="tel" autocomplete="tel"></label>
+    <label>House, street and area<textarea id="caddr" rows="3" required autocomplete="street-address"></textarea></label>
+    <label>Pincode<input id="cpin" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code"></label>
+    <fieldset class="pay"><legend>Payment</legend>
+      <label><input type="radio" name="pay" id="payUpi" value="UPI" checked> <span><b>Pay now by UPI</b>GPay, PhonePe, Paytm or any UPI app</span></label>
+      <label><input type="radio" name="pay" id="payCod" value="COD"> <span><b>Cash on delivery</b>Pay when it arrives</span></label>
+    </fieldset>
+    <button class="send" type="submit">Place order</button>
+    <p class="err" id="msg"></p>
+  </form>
+  <div class="cb" id="done" hidden></div>
+</dialog>
+
+<script src="qrcode.min.js"></script>
+<script>
+{
+/* ===================== OWNER SETTINGS =====================
+   WHATSAPP: your number with country code, no + or spaces, e.g. "919876543210"
+   MARGIN:   profit (₹) added to each product's Meesho price. A product can set its own "margin". */
+const WHATSAPP = "919188136479";
+/* UPI_ID: your UPI ID for the payment QR, e.g. "yourname@okaxis". Empty = UPI option hidden.
+   ORDERS_URL: the Google Apps Script web app link that saves orders to your Google Sheet (see SETUP.md). */
+const UPI_ID = "9188136479@slc";
+const ORDERS_URL = "https://script.google.com/macros/s/AKfycbzfW_Y5E3L9eos-tjvZSRk4StvUPQuBmLuSA8zNMtxbLYDxrAIq9aFN22nsqtPt8yQ0rA/exec";
+const MARGIN = 120;
+const SHOP = "Zivora";
+
+/* ===================== PRODUCTS =====================
+   cost = what you pay on Meesho · mrp = crossed-out price · sizes = list, or [] for no size
+   img  = photo file next to this page, e.g. "img/kurti1.jpg" (leave out to use the drawing)
+   tag  = small label on the picture ("New", "Trending", or "") */
+const products = [
+  {"id": "kurti-white-embroidery", "img": "img/kurti-white-embroidery.jpg", "name": "Rayon Short Kurti with Blue Embroidery (White)", "cat": "Kurtis", "cost": 218, "mrp": 1499, "sizes": ["M", "L", "XL", "XXL"], "art": "kurti", "c": "#2e7dd1", "bg": "#e8f1fc", "tag": "Trending", "info": ["Fabric: Rayon", "Short kurti with embroidery", "Rated 4.3 by 29,000+ buyers"]},
+  {"id": "kurti-sequin", "img": "img/kurti-sequin.jpg", "name": "Embroidered Sequin Straight Kurti", "cat": "Kurtis", "cost": 311, "mrp": 1799, "sizes": ["S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL"], "art": "kurti", "c": "#8e44ad", "bg": "#f3eafa", "tag": "", "info": ["Straight fit with sequin work", "Sizes up to 5XL", "Rated 4.3 by 21,000+ buyers"]},
+  {"id": "kurti-anarkali", "img": "img/kurti-anarkali.jpg", "name": "Women Embroidered Anarkali Kurti", "cat": "Kurtis", "cost": 291, "mrp": 1000, "sizes": ["S", "M", "L", "XL", "XXL", "XXXL", "4XL", "5XL"], "art": "kurti", "c": "#0f8a6a", "bg": "#e5f5ef", "tag": "New", "info": ["Anarkali flared fit", "Embroidered", "Rated 4.2 by 23,000+ buyers"]},
+  {"id": "saree-gini", "img": "img/saree-gini.jpg", "name": "Handloom Cotton Gini Saree", "cat": "Sarees", "cost": 353, "mrp": 799, "sizes": ["Free size"], "art": "saree", "c": "#d1495b", "bg": "#fdecee", "tag": "Trending", "info": ["Handloom cotton", "Rated 4.4 by 7,000+ buyers"]},
+  {"id": "saree-georgette", "img": "img/saree-georgette.jpg", "name": "Georgette Saree", "cat": "Sarees", "cost": 334, "mrp": 525, "sizes": ["Free size"], "art": "saree", "c": "#c2185b", "bg": "#fdeaf1", "tag": "", "info": ["Fabric: Georgette", "Rated 4.1 by 9,500+ buyers"]},
+  {"id": "saree-khadi", "img": "img/saree-khadi.jpg", "name": "Khadi Saree with Extra Blouse Piece", "cat": "Sarees", "cost": 391, "mrp": 999, "sizes": ["Free size"], "art": "saree", "c": "#f3e6c4", "bg": "#fbf6e8", "tag": "New", "info": ["Khadi fabric", "Comes with an extra blouse piece", "Rated 4.4 by 4,800+ buyers"]},
+  {"id": "earring-combo-12", "img": "img/earring-combo-12.jpg", "name": "Earring Combo (Set of 12)", "cat": "Jewellery", "cost": 176, "mrp": 299, "sizes": [], "art": "jhumka", "c": "#c8930f", "bg": "#fdf4dc", "tag": "Trending", "info": ["12 pairs in one pack", "Rated 4.4 by 22,000+ buyers"]},
+  {"id": "studs-combo-30", "img": "img/studs-combo-30.jpg", "name": "Gold Plated Pearl & AD Studs (Combo of 30)", "cat": "Jewellery", "cost": 266, "mrp": 1999, "sizes": [], "art": "jhumka", "c": "#b8860b", "bg": "#fdf4dc", "tag": "", "info": ["30 pairs of studs", "Gold plated, pearl and AD stones", "Rated 4.4 by 19,000+ buyers"]},
+  {"id": "flower-studs-36", "img": "img/flower-studs-36.jpg", "name": "Flower Studs (Pack of 36 Pairs)", "cat": "Jewellery", "cost": 156, "mrp": 499, "sizes": [], "art": "jhumka", "c": "#e2336b", "bg": "#fdeaf1", "tag": "New", "info": ["36 different flower designs", "Rated 4.3 by 23,000+ buyers"]},
+  {"id": "masala-box", "img": "img/masala-box.jpg", "name": "360° Rotating Masala Box with Spoon", "cat": "Kitchen", "cost": 169, "mrp": 299, "sizes": [], "art": "jars", "c": "#e65100", "bg": "#fff0e3", "tag": "Trending", "info": ["7 compartments", "Rotates 360°", "Rated 4.3 by 51,000+ buyers"]},
+  {"id": "storage-jars", "img": "img/storage-jars.jpg", "name": "Plastic Storage Jars & Containers Set", "cat": "Kitchen", "cost": 366, "mrp": 2307, "sizes": [], "art": "jars", "c": "#43a047", "bg": "#e8f6e9", "tag": "", "info": ["Kitchen storage set", "Rated 4.3 by 26,000+ buyers"]},
+  {"id": "airtight-4", "img": "img/airtight-4.jpg", "name": "Airtight 4-Section Food Storage Container", "cat": "Kitchen", "cost": 334, "mrp": 499, "sizes": [], "art": "jars", "c": "#1e88e5", "bg": "#e7f1fc", "tag": "", "info": ["Transparent with lock lid", "4 sections", "Rated 4.4 by 19,000+ buyers"]},
+  {"id": "bedsheet-jaipuri", "img": "img/bedsheet-jaipuri.jpg", "name": "Jaipuri Cotton Bedsheet with 2 Pillow Covers", "cat": "Home", "cost": 334, "mrp": 999, "sizes": ["Single", "Double", "Queen", "King", "Crib"], "art": "bed", "c": "#ec407a", "bg": "#fdeef4", "tag": "Trending", "info": ["Cotton, Jaipuri print", "2 pillow covers", "Rated 4.2 by 57,000+ buyers"]},
+  {"id": "bedsheet-fitted-320", "img": "img/bedsheet-fitted-320.jpg", "name": "Elastic Fitted Cotton Bedsheet (320 TC)", "cat": "Home", "cost": 314, "mrp": 999, "sizes": ["Single", "Double", "Queen", "King"], "art": "bed", "c": "#5c6bc0", "bg": "#ebedfb", "tag": "", "info": ["Elastic fitted, 320 thread count", "Rated 4.0 by 33,000+ buyers"]},
+  {"id": "bedsheet-soft-fitted", "img": "img/bedsheet-soft-fitted.jpg", "name": "Super Soft Cotton Fitted Elastic Bedsheet", "cat": "Home", "cost": 296, "mrp": 499, "sizes": ["Single", "Double", "Queen", "King"], "art": "bed", "c": "#26a69a", "bg": "#e4f5f3", "tag": "New", "info": ["Super soft cotton", "Elastic fitted", "Rated 4.1 by 20,000+ buyers"]},
+  {"id": "phone-holder-360", "img": "img/phone-holder-360.jpg", "name": "360° Rotating Foldable Desk Phone Holder", "cat": "Mobile", "cost": 178, "mrp": 549, "sizes": [], "art": "stand", "c": "#3c4350", "bg": "#eceef1", "tag": "Trending", "info": ["Rotates 360°, folds flat", "Rated 4.5 by 7,000+ buyers"]},
+  {"id": "typec-cable", "img": "img/typec-cable.jpg", "name": "5A Fast Charging Type-C Cable", "cat": "Mobile", "cost": 150, "mrp": 299, "sizes": [], "art": "cable", "c": "#212121", "bg": "#eceef1", "tag": "", "info": ["5A fast charging", "Type-C", "Rated 4.2 by 13,000+ buyers"]},
+  {"id": "lazy-stand", "img": "img/lazy-stand.jpg", "name": "Metal Lazy Mobile Holder Stand", "cat": "Mobile", "cost": 160, "mrp": 999, "sizes": [], "art": "stand", "c": "#607d8b", "bg": "#eceff1", "tag": "", "info": ["Flexible metal arm", "Rated 4.3 by 9,900+ buyers"]}
+];
+
+const slides = [
+  {small:"Kurti Fest", h:"Kurtis starting at ₹338", p:"New prints every week. Free delivery and cash on delivery.", cat:"Kurtis", bg:"linear-gradient(120deg,#e2336b,#8a1a6b)", art:"kurti", c:"#ffd36b"},
+  {small:"Earring combos", h:"12 to 36 pairs from ₹276", p:"Studs and earring packs for every outfit.", cat:"Jewellery", bg:"linear-gradient(120deg,#1c1c28,#4b3a1b)", art:"jhumka", c:"#f5c044"},
+  {small:"Smart kitchen", h:"Kitchen must-haves from ₹289", p:"Masala boxes and airtight containers for a tidy kitchen.", cat:"Kitchen", bg:"linear-gradient(120deg,#0b8a4a,#0d5c63)", art:"jars", c:"#ffffff"}
+];
+
+const art = {
+  kurti:c=>`<path d="M38 10h24l14 18-8 6 3 58H29l3-58-8-6z" fill="${c}"/><path d="M44 10q6 12 12 0" fill="none" stroke="#fff" stroke-width="3"/><g fill="#fff" opacity=".75"><circle cx="45" cy="48" r="3"/><circle cx="56" cy="58" r="3"/><circle cx="44" cy="68" r="3"/><circle cx="57" cy="78" r="3"/><circle cx="46" cy="86" r="3"/></g>`,
+  saree:c=>`<path d="M30 8h40l8 84H22z" fill="${c}"/><path d="M22 92 30 8h10L34 92z" fill="#f5a300"/><g fill="#fff" opacity=".6"><circle cx="55" cy="30" r="3"/><circle cx="62" cy="52" r="3"/><circle cx="50" cy="72" r="3"/></g>`,
+  jhumka:c=>`<g fill="${c}"><circle cx="32" cy="18" r="7"/><path d="M18 50q14-28 28 0z"/><circle cx="68" cy="18" r="7"/><path d="M54 50q14-28 28 0z"/><circle cx="22" cy="56" r="3"/><circle cx="32" cy="58" r="3"/><circle cx="42" cy="56" r="3"/><circle cx="58" cy="56" r="3"/><circle cx="68" cy="58" r="3"/><circle cx="78" cy="56" r="3"/></g><path d="M32 25v12M68 25v12" stroke="${c}" stroke-width="3"/>`,
+  necklace:c=>`<path d="M18 14q32 70 64 0" fill="none" stroke="${c}" stroke-width="5"/><g fill="${c}"><circle cx="30" cy="40" r="5"/><circle cx="40" cy="52" r="5"/><circle cx="60" cy="52" r="5"/><circle cx="70" cy="40" r="5"/><path d="M50 56l10 14-10 14-10-14z"/></g>`,
+  chopper:c=>`<rect x="24" y="36" width="52" height="54" rx="10" fill="${c}" opacity=".35"/><rect x="20" y="24" width="60" height="16" rx="6" fill="${c}"/><path d="M60 24V12h14" fill="none" stroke="#333" stroke-width="3"/><circle cx="76" cy="12" r="4" fill="#333"/><path d="M34 70l32-12M34 58l32 12" stroke="#999" stroke-width="3"/>`,
+  bottle:c=>`<rect x="38" y="8" width="24" height="10" rx="3" fill="#333"/><path d="M36 18h28v8q8 6 8 16v44q0 6-6 6H34q-6 0-6-6V42q0-10 8-16z" fill="${c}"/><rect x="34" y="48" width="32" height="20" rx="3" fill="#fff" opacity=".5"/>`,
+  lights:c=>`<path d="M6 30q22 24 44 0t44 0M6 60q22 24 44 0t44 0" fill="none" stroke="#8b86a0" stroke-width="2"/><g fill="${c}">${[14,28,42,58,72,86].map((x,i)=>`<circle cx="${x}" cy="${i%2?40:34}" r="5"/><circle cx="${x}" cy="${i%2?70:64}" r="5"/>`).join('')}</g>`,
+  stand:c=>`<path d="M20 86h60l-6-8H26z" fill="${c}"/><path d="M44 80 58 26" stroke="${c}" stroke-width="6"/><rect x="44" y="10" width="30" height="54" rx="5" transform="rotate(14 59 37)" fill="#222"/><rect x="48" y="15" width="22" height="42" rx="2" transform="rotate(14 59 37)" fill="#7fb3ff"/>`,
+  tshirt:c=>`<path d="M36 12h28l22 14-8 14-10-6v56H32V34l-10 6-8-14z" fill="${c}"/><path d="M42 12q8 10 16 0" fill="none" stroke="#fff" stroke-width="3"/>`,
+  top:c=>`<path d="M34 14h32l18 12-8 14-8-4v50H32V36l-8 4-8-14z" fill="${c}"/><circle cx="24" cy="24" r="10" fill="${c}"/><circle cx="76" cy="24" r="10" fill="${c}"/><path d="M42 14q8 10 16 0" fill="none" stroke="#fff" stroke-width="3"/>`,
+  frock:c=>`<path d="M40 10h20l6 26 20 52H14l20-52z" fill="${c}"/><path d="M34 36h32" stroke="#fff" stroke-width="4"/><circle cx="50" cy="36" r="4" fill="#fff"/><g fill="#fff" opacity=".6"><circle cx="38" cy="62" r="3"/><circle cx="56" cy="70" r="3"/><circle cx="64" cy="56" r="3"/></g>`,
+  slipper:c=>`<ellipse cx="38" cy="56" rx="14" ry="34" fill="${c}"/><ellipse cx="66" cy="52" rx="14" ry="34" fill="${c}" opacity=".8"/><path d="M28 42q10 14 20 0M56 38q10 14 20 0" fill="none" stroke="#fff" stroke-width="4"/>`,
+  jars:c=>`<g fill="${c}"><rect x="12" y="40" width="22" height="48" rx="4" opacity=".4"/><rect x="39" y="30" width="22" height="58" rx="4" opacity=".4"/><rect x="66" y="40" width="22" height="48" rx="4" opacity=".4"/><rect x="10" y="34" width="26" height="8" rx="3"/><rect x="37" y="24" width="26" height="8" rx="3"/><rect x="64" y="34" width="26" height="8" rx="3"/></g><g fill="#f5a300"><circle cx="23" cy="70" r="4"/><circle cx="50" cy="64" r="4"/><circle cx="77" cy="72" r="4"/></g>`,
+  bed:c=>`<rect x="10" y="40" width="80" height="40" rx="6" fill="#fff" stroke="#ddd"/><rect x="10" y="52" width="80" height="28" rx="4" fill="${c}"/><rect x="16" y="32" width="28" height="14" rx="5" fill="${c}" opacity=".6"/><rect x="56" y="32" width="28" height="14" rx="5" fill="${c}" opacity=".6"/><g fill="#fff" opacity=".7"><circle cx="26" cy="64" r="4"/><circle cx="46" cy="70" r="4"/><circle cx="66" cy="62" r="4"/><circle cx="80" cy="72" r="3"/></g><path d="M12 80v10M88 80v10" stroke="#888" stroke-width="4"/>`,
+  neckband:c=>`<path d="M20 30q30 60 60 0" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M20 30v24M80 30v24" stroke="#333" stroke-width="3"/><circle cx="20" cy="58" r="7" fill="#333"/><circle cx="80" cy="58" r="7" fill="#333"/>`,
+  cover:c=>`<rect x="28" y="8" width="44" height="84" rx="9" fill="${c}"/><rect x="34" y="14" width="14" height="18" rx="4" fill="#222"/><circle cx="41" cy="19" r="3" fill="#555"/><circle cx="41" cy="27" r="3" fill="#555"/><g fill="#fff" opacity=".8"><circle cx="50" cy="56" r="10"/><circle cx="50" cy="56" r="4" fill="#f5a300"/></g>`,
+  cable:c=>`<path d="M30 20q-10 40 20 40t20 30" fill="none" stroke="${c}" stroke-width="5"/><rect x="22" y="8" width="16" height="16" rx="3" fill="#555"/><rect x="62" y="80" width="16" height="12" rx="3" fill="#555"/>`,
+  all:c=>`<rect x="22" y="34" width="56" height="52" rx="8" fill="${c}"/><path d="M38 34a12 12 0 0 1 24 0" fill="none" stroke="${c}" stroke-width="5"/>`
+};
+const catArt = {Kurtis:["kurti","#e2336b"],Sarees:["saree","#d1495b"],Tops:["top","#e2336b"],Kids:["frock","#f06292"],Footwear:["slipper","#26a69a"],Jewellery:["jhumka","#c8930f"],Kitchen:["jars","#2f9a4c"],Home:["bed","#ec407a"],Mobile:["stand","#3c4350"],Men:["tshirt","#263238"]};
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const price = p => Math.min(p.cost + (p.margin ?? MARGIN), p.mrp);
+const off = p => Math.round((1 - price(p) / p.mrp) * 100);
+const rs = n => '₹' + n.toLocaleString('en-IN');
+const $ = id => document.getElementById(id);
+const pic = (p, big) => `<div class="pic" style="background:${p.bg}">${p.img ? `<img class="full" src="${esc(p.img)}" alt="${esc(p.name)}">` : `<svg class="p" viewBox="0 0 100 100" aria-hidden="true">${art[p.art](p.c)}</svg>`}${big ? '' : ''}</div>`;
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+
+let cart = store('zv-cart') || [];          // [{id,size,qty}]
+let wish = store('zv-wish') || [];
+let cat = 'All', onlyWish = false, cur = null, curSize = null;
+
+/* categories */
+const cats = ['All', ...new Set(products.map(p => p.cat))];
+$('cats').innerHTML = cats.map(c => { const [a, col] = catArt[c] || ['all', '#e2336b']; return `<button class="cat" data-cat="${esc(c)}" aria-pressed="${c === cat}"><span><svg viewBox="0 0 100 100" aria-hidden="true">${art[a](col)}</svg></span>${esc(c)}</button>`; }).join('');
+$('fcats').innerHTML = cats.slice(1).map(c => `<li>${esc(c)}</li>`).join('');
+
+/* banners */
+$('slider').innerHTML = slides.map((s, i) => `<div class="slide" id="s${i}" style="background:${s.bg}"><div><small>${s.small}</small><h2>${s.h}</h2><p>${s.p}</p><button data-go="${esc(s.cat)}">Shop now</button></div><svg viewBox="0 0 100 100" aria-hidden="true">${art[s.art](s.c)}</svg></div>`).join('');
+$('dots').innerHTML = slides.map((s, i) => `<button data-i="${i}" aria-label="Offer ${i + 1}" aria-current="${i === 0}"></button>`).join('');
+let si = 0;
+const goSlide = i => { si = (i + slides.length) % slides.length; const sl = $('slider'); sl.scrollTo({left: sl.clientWidth * si + 14 * si}); };
+$('slider').addEventListener('scroll', () => { const sl = $('slider'); const i = Math.round(sl.scrollLeft / (sl.clientWidth + 14)); si = i; document.querySelectorAll('#dots button').forEach((d, j) => d.setAttribute('aria-current', j === i)); });
+$('dots').addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (d) goSlide(+d.dataset.i); });
+$('slider').addEventListener('keydown', e => { if (e.key === 'ArrowRight') goSlide(si + 1); if (e.key === 'ArrowLeft') goSlide(si - 1); });
+const auto = setInterval(() => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !document.hidden) goSlide(si + 1); }, 5000);
+$('slider').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { setCat(b.dataset.go); $('title').scrollIntoView({behavior: 'smooth'}); } });
+
+function setCat(c) { cat = c; onlyWish = false; document.querySelectorAll('.cat').forEach(x => x.setAttribute('aria-pressed', x.dataset.cat === c)); draw(); }
+
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  let list = products.filter(p => (onlyWish ? wish.includes(p.id) : cat === 'All' || p.cat === cat) && (p.name + ' ' + p.cat).toLowerCase().includes(q));
+  const s = $('sort').value;
+  if (s === 'low') list.sort((a, b) => price(a) - price(b));
+  if (s === 'high') list.sort((a, b) => price(b) - price(a));
+  if (s === 'off') list.sort((a, b) => off(b) - off(a));
+  $('title').textContent = onlyWish ? 'My wishlist' : cat === 'All' ? 'All products' : cat;
+  $('sub').textContent = `${list.length} item${list.length === 1 ? '' : 's'}`;
+  $('grid').innerHTML = list.map(p => `<article class="card" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}">
+    <div style="position:relative">${pic(p)}${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<button class="heart" data-w="${esc(p.id)}" aria-label="Add to wishlist" aria-pressed="${wish.includes(p.id)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+    <h3>${esc(p.name)}</h3><div class="pr"><b>${rs(price(p))}</b><s>${rs(p.mrp)}</s><em>${off(p)}% off</em></div><div class="fd">Free delivery</div></article>`).join('') || '<p>Nothing here yet.</p>';
+  const n = cart.reduce((a, b) => a + b.qty, 0);
+  $('cartN').textContent = n || ''; $('wlN').textContent = wish.length || '';
+  store('zv-cart', cart); store('zv-wish', wish);
+}
+
+/* product details */
+function openP(id) {
+  cur = products.find(p => p.id === id); if (!cur) return;
+  curSize = cur.sizes.length === 1 ? cur.sizes[0] : null;
+  $('pdBody').innerHTML = `<div class="pdg">${pic(cur)}<div class="pdi">
+    <h2>${esc(cur.name)}</h2>
+    <div class="pr"><b style="font-size:26px">${rs(price(cur))}</b><s>${rs(cur.mrp)}</s><em>${off(cur)}% off</em></div>
+    <div class="fd">Inclusive of all taxes · Free delivery · Cash on delivery</div>
+    ${cur.sizes.length ? `<div class="lab">Select size</div><div class="sz" id="sz">${cur.sizes.map(s => `<button data-s="${esc(s)}" aria-pressed="${s === curSize}">${esc(s)}</button>`).join('')}</div>` : ''}
+    <div class="lab">Product details</div><ul>${cur.info.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="err" id="pdErr"></p>
+    <div class="btns"><button class="b2" id="addB">Add to cart</button><button class="b1" id="buyB">Buy now</button></div>
+  </div></div>`;
+  $('pd').showModal();
+}
+function addCur() {
+  if (cur.sizes.length && !curSize) { $('pdErr').textContent = 'Please select a size.'; return false; }
+  const s = curSize || '', it = cart.find(x => x.id === cur.id && x.size === s);
+  it ? it.qty++ : cart.push({id: cur.id, size: s, qty: 1}); draw(); return true;
+}
+$('pdBody').addEventListener('click', e => {
+  const s = e.target.closest('[data-s]');
+  if (s) { curSize = s.dataset.s; $('pdErr').textContent = ''; document.querySelectorAll('#sz button').forEach(b => b.setAttribute('aria-pressed', b === s)); }
+  if (e.target.id === 'addB' && addCur()) { $('addB').textContent = 'Added ✓'; setTimeout(() => $('addB') && ($('addB').textContent = 'Add to cart'), 1200); }
+  if (e.target.id === 'buyB' && addCur()) { $('pd').close(); openCart(); }
+});
+$('pdX').addEventListener('click', () => $('pd').close());
+
+/* cart */
+function openCart() { drawCart(); $('msg').textContent = ''; $('orderForm').hidden = false; $('done').hidden = true; $('cart').showModal(); }
+function drawCart() {
+  cart = cart.filter(x => products.some(p => p.id === x.id));
+  $('lines').innerHTML = cart.length ? cart.map((x, i) => { const p = products.find(q => q.id === x.id); return `<div class="line">${pic(p)}<div><h3>${esc(p.name)}</h3><small>${x.size ? 'Size ' + esc(x.size) + ' · ' : ''}${rs(price(p))}</small></div>
+    <div class="qty"><button type="button" data-c="${i}" data-d="-1" aria-label="One less">−</button>${x.qty}<button type="button" data-c="${i}" data-d="1" aria-label="One more">+</button></div></div>`; }).join('') : '<p>Your cart is empty. Add something you love!</p>';
+  const tot = cart.reduce((s, x) => s + price(products.find(p => p.id === x.id)) * x.qty, 0);
+  const mrp = cart.reduce((s, x) => s + products.find(p => p.id === x.id).mrp * x.qty, 0);
+  $('sum').innerHTML = `<div><span>Total MRP</span><span>${rs(mrp)}</span></div><div><span>Discount</span><span style="color:var(--green)">−${rs(mrp - tot)}</span></div><div><span>Delivery</span><span style="color:var(--green)">FREE</span></div><div class="t"><span>Total</span><span>${rs(tot)}</span></div>`;
+}
+$('lines').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const x = cart[+b.dataset.c]; x.qty += +b.dataset.d; if (x.qty <= 0) cart.splice(+b.dataset.c, 1); drawCart(); draw(); });
+$('cartBtn').addEventListener('click', openCart);
+$('cartX').addEventListener('click', () => $('cart').close());
+
+const openWA = text => {
+  if (!WHATSAPP) return false;
+  const a = document.createElement('a'); a.href = `https://wa.me/${WHATSAPP}${text ? '?text=' + encodeURIComponent(text) : ''}`; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove(); return true;
+};
+const line = x => { const p = products.find(q => q.id === x.id); return {id: p.id, name: p.name, size: x.size, qty: x.qty, price: price(p), profit: (price(p) - p.cost) * x.qty}; };
+const save = data => { if (!ORDERS_URL) return; try { fetch(ORDERS_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(data)}).catch(() => {}); } catch (e) {} };
+if (!UPI_ID) { $('payUpi').closest('label').hidden = true; $('payCod').checked = true; }
+
+$('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!cart.length) { $('msg').textContent = 'Your cart is empty.'; return; }
+  const items = cart.map(line);
+  const total = items.reduce((s, x) => s + x.price * x.qty, 0);
+  const pay = $('payUpi').checked && UPI_ID ? 'UPI' : 'COD';
+  const id = 'ZV' + Date.now().toString(36).toUpperCase().slice(-6);
+  const order = {action: 'order', id, time: new Date().toLocaleString('en-IN'), name: $('cname').value.trim(), phone: $('cphone').value.trim(), address: $('caddr').value.trim(), pincode: $('cpin').value.trim(), items, total, profit: items.reduce((s, x) => s + x.profit, 0), payment: pay};
+  save(order);
+  const text = `Hi ${SHOP}! New order ${id}\n\n${items.map(x => `• ${x.name}${x.size ? ' (Size ' + x.size + ')' : ''} x${x.qty} = ${rs(x.price * x.qty)}`).join('\n')}\n\nTotal: ${rs(total)}\nPayment: ${pay === 'UPI' ? 'UPI (paid now)' : 'Cash on delivery'}\n\nName: ${order.name}\nMobile: ${order.phone}\nAddress: ${order.address}, ${order.pincode}`;
+  cart = []; draw();
+  $('orderForm').hidden = true;
+  const d = $('done'); d.hidden = false;
+  if (pay === 'UPI') {
+    const upi = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(SHOP)}&am=${total}.00&cu=INR&tn=${encodeURIComponent('Order ' + id)}`;
+    d.innerHTML = `<h3>Order placed!</h3><span class="oid">Order ID: ${id}</span><p>Pay <b>${rs(total)}</b> to finish your order. Scan this QR with any UPI app:</p><div id="qr"></div><p class="note">UPI ID: <b>${esc(UPI_ID)}</b></p>
+      <a class="upibtn" href="${esc(upi)}">Open UPI app to pay ${rs(total)}</a>
+      <label>After paying, enter the 12-digit UTR / transaction number<input id="utr" inputmode="numeric" maxlength="22" autocomplete="off"></label>
+      <button class="send" id="paidB" type="button">I have paid. Confirm on WhatsApp</button><p class="err" id="msg2"></p>`;
+    try { new QRCode($('qr'), {text: upi, width: 400, height: 400, correctLevel: QRCode.CorrectLevel.M}); } catch (err) { $('qr').textContent = 'Use the UPI ID below to pay.'; }
+    $('paidB').addEventListener('click', () => {
+      const utr = $('utr').value.trim();
+      if (utr.length < 6) { $('msg2').textContent = 'Please enter the transaction number from your UPI app.'; return; }
+      save({action: 'paid', id, utr});
+      $('msg2').textContent = openWA(text + `\n\nPaid by UPI. UTR: ${utr}`) ? 'Thank you! Send the WhatsApp message so we can confirm quickly.' : 'Thank you! We will confirm your payment soon.';
+    });
+  } else {
+    d.innerHTML = `<h3>Order placed!</h3><span class="oid">Order ID: ${id}</span><p>Pay <b>${rs(total)}</b> in cash or UPI when your order arrives. Tap below to send us your order on WhatsApp so we can confirm it.</p>
+      <button class="send" id="waB" type="button">Confirm on WhatsApp</button><p class="err" id="msg2"></p>`;
+    $('waB').addEventListener('click', () => { $('msg2').textContent = openWA(text) ? 'WhatsApp opened. Tap send there.' : ''; });
+  }
+});
+$('waText').textContent = WHATSAPP ? '+' + WHATSAPP : 'coming soon';
+$('waFloat').addEventListener('click', e => { e.preventDefault(); openWA(`Hi ${SHOP}! I have a question.`); });
+
+/* list events */
+$('cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if (b) setCat(b.dataset.cat); });
+$('q').addEventListener('input', draw);
+$('sort').addEventListener('change', draw);
+$('wlBtn').addEventListener('click', () => { onlyWish = !onlyWish; draw(); $('title').scrollIntoView({behavior: 'smooth'}); });
+$('grid').addEventListener('click', e => {
+  const h = e.target.closest('[data-w]');
+  if (h) { e.stopPropagation(); const id = h.dataset.w; wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id]; draw(); return; }
+  const c = e.target.closest('.card'); if (c) openP(c.dataset.id);
+});
+$('grid').addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && e.key === 'Enter' && e.target === c) openP(c.dataset.id); });
+
+draw();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

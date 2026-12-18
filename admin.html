@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zivora admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f7,#121218);--card:light-dark(#fff,#1e1e27);--ink:light-dark(#1c1c28,#f1f1f5);--mut:light-dark(#6b6b7b,#a5a5b5);--line:light-dark(#ececf1,#2c2c38);--pink:#e2336b;--green:#0b8a4a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px}
+button{border:0;cursor:pointer;background:var(--pink);color:#fff;font-weight:600;padding:0 18px}
+input,select{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+header{background:#1c1c28;color:#fff;padding:14px 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:24px;color:var(--pink);flex:1}.logo b{color:#fff}
+#login{background:var(--card);border-radius:16px;padding:22px;margin:30px auto;max-width:480px;display:grid;gap:12px}
+#login label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.stats div{background:var(--card);border-radius:14px;padding:14px}
+.stats b{display:block;font-size:26px}.stats span{color:var(--mut);font-size:13px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tools input{flex:1 1 200px}
+.o{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;display:grid;gap:8px;border-left:5px solid var(--line)}
+.o[data-s="Awaiting payment"],.o[data-s="Paid - check UTR"],.o[data-s="New"]{border-left-color:var(--pink)}
+.o[data-s="Delivered"]{border-left-color:var(--green)}
+.top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.top h3{margin:0;font-size:17px}
+.mut{color:var(--mut);font-size:13px}
+.items{margin:0;padding-left:18px}
+.items a{color:var(--pink);font-weight:600}
+.pill{background:var(--bg);border-radius:8px;padding:2px 10px;font-size:13px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row a.wa{background:#25d366;color:#fff;border-radius:10px;padding:0 14px;min-height:44px;display:inline-grid;place-items:center;text-decoration:none;font-weight:600}
+.err{color:var(--pink);font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">ziv<b>ora</b> admin</div><button id="refresh" hidden>Refresh</button><button id="logout" hidden style="background:#444">Log out</button></div></header>
+<main class="wrap">
+  <form id="login">
+    <h2 style="margin:0">Log in to see orders</h2>
+    <label>Admin password (the ADMIN_KEY in your Google script)<input id="key" type="password" required autocomplete="current-password"></label>
+    <button type="submit">Show orders</button>
+    <p class="err" id="lerr"></p>
+  </form>
+  <section id="panel" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search name, phone or order ID" aria-label="Search orders"><select id="filter" aria-label="Filter by status"><option value="">All orders</option><option value="todo">To do</option></select></div>
+    <div id="list"></div>
+  </section>
+</main>
+<script>
+{
+/* Paste the same Google Apps Script web app URL you used in index.html */
+const ORDERS_URL = "https://script.google.com/macros/s/AKfycbzfW_Y5E3L9eos-tjvZSRk4StvUPQuBmLuSA8zNMtxbLYDxrAIq9aFN22nsqtPt8yQ0rA/exec";
+
+/* Product ID -> Meesho link, so you can order each item for the customer */
+const MEESHO = {
+  "kurti-white-embroidery":"https://www.meesho.com/rayon-short-kurti/p/8e3b53",
+  "kurti-sequin":"https://www.meesho.com/embroidered-sequin-straight-kurti/p/8w6qzx",
+  "kurti-anarkali":"https://www.meesho.com/women-embroidered-anarkali-kurti/p/7axuj3",
+  "saree-gini":"https://www.meesho.com/handloom-cotton-gini-saree/p/79wikx",
+  "saree-georgette":"https://www.meesho.com/georgette-saree/p/7st8e6",
+  "saree-khadi":"https://www.meesho.com/khadi-saree/p/7pre99",
+  "earring-combo-12":"https://www.meesho.com/earring-combo-set-of-12/p/5m91zo",
+  "studs-combo-30":"https://www.meesho.com/rare-1-jewellery-studs-combo/p/6sqetn",
+  "flower-studs-36":"https://www.meesho.com/pack-of-36-pairs-different-flowrs-studs/p/6k00r0",
+  "masala-box":"https://www.meesho.com/360-rotating-masala-box/p/8zzimc",
+  "storage-jars":"https://www.meesho.com/hindstar-plastic-storage-jars-containers/p/5fldcf",
+  "airtight-4":"https://www.meesho.com/airtight-food-storage-container/p/49zm22",
+  "bedsheet-jaipuri":"https://www.meesho.com/jaipuri-cotton-double-bedsheet/p/73z571",
+  "bedsheet-fitted-320":"https://www.meesho.com/elastic-fitted-bedsheet/p/8p6k96",
+  "bedsheet-soft-fitted":"https://www.meesho.com/driviemo-fitted-bedsheet/p/7seedd",
+  "phone-holder-360":"https://www.meesho.com/kustar-rotating-phone-holder/p/7scc1y",
+  "typec-cable":"https://www.meesho.com/5a-fast-charging-type-c-cable/p/9lid2n",
+  "lazy-stand":"https://www.meesho.com/metal-lazy-mobile-holder-stand/p/bmau5m"
+};
+const STATUSES = ['Awaiting payment', 'Paid - check UTR', 'New', 'Ordered on Meesho', 'Shipped', 'Delivered', 'Cancelled', 'Returned'];
+const TODO = ['Awaiting payment', 'Paid - check UTR', 'New'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rs = n => '₹' + (Number(n) || 0).toLocaleString('en-IN');
+let key = '', orders = [];
+try { key = sessionStorage.getItem('zv-admin') || ''; } catch (e) {}
+$('filter').insertAdjacentHTML('beforeend', STATUSES.map(s => `<option>${s}</option>`).join(''));
+
+async function load(extra) {
+  if (!ORDERS_URL) { $('lerr').textContent = 'Add your Google script URL to ORDERS_URL in admin.html first.'; return; }
+  $('lerr').textContent = 'Loading…';
+  try {
+    const u = new URL(ORDERS_URL); u.searchParams.set('key', key);
+    for (const [k, v] of Object.entries(extra || {})) u.searchParams.set(k, v);
+    const r = await (await fetch(u)).json();
+    if (r.error) { $('lerr').textContent = r.error; showLogin(); return; }
+    orders = r.orders.reverse(); $('lerr').textContent = '';
+    try { sessionStorage.setItem('zv-admin', key); } catch (e) {}
+    $('login').hidden = true; $('panel').hidden = false; $('refresh').hidden = false; $('logout').hidden = false;
+    draw();
+  } catch (e) { $('lerr').textContent = 'Could not load orders. Check your internet and the script URL.'; showLogin(); }
+}
+function showLogin() { $('login').hidden = false; $('panel').hidden = true; $('refresh').hidden = true; $('logout').hidden = true; }
+
+function draw() {
+  const live = orders.filter(o => !['Cancelled', 'Returned'].includes(o.status));
+  const today = new Date().toDateString();
+  $('stats').innerHTML = [
+    [orders.filter(o => TODO.includes(o.status)).length, 'To do'],
+    [orders.filter(o => new Date(o.time).toDateString() === today).length, 'Orders today'],
+    [rs(live.reduce((s, o) => s + Number(o.total), 0)), 'Total sales'],
+    [rs(live.reduce((s, o) => s + Number(o.profit), 0)), 'Your profit']
+  ].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const q = $('q').value.trim().toLowerCase(), f = $('filter').value;
+  const list = orders.filter(o => (!f || (f === 'todo' ? TODO.includes(o.status) : o.status === f)) && [o.name, o.phone, o.id].join(' ').toLowerCase().includes(q));
+  $('list').innerHTML = list.map(o => {
+    const ph = String(o.phone).replace(/\D/g, '').slice(-10);
+    return `<article class="o" data-s="${esc(o.status)}">
+    <div class="top"><h3>${esc(o.id)} · ${esc(o.name)}</h3><span class="mut">${esc(new Date(o.time).toLocaleString('en-IN'))}</span></div>
+    <ul class="items">${(o.items || []).map(x => `<li>${esc(x.name)}${x.size ? ' (' + esc(x.size) + ')' : ''} × ${esc(x.qty)} — ${rs(x.price * x.qty)} ${MEESHO[x.id] ? `· <a href="${esc(MEESHO[x.id])}" target="_blank" rel="noopener">Order on Meesho</a>` : ''}</li>`).join('')}</ul>
+    <div class="row"><span class="pill">Total ${rs(o.total)}</span><span class="pill">Profit ${rs(o.profit)}</span><span class="pill">${esc(o.payment)}${o.utr ? ' · UTR ' + esc(o.utr) : ''}</span></div>
+    <div class="mut">📍 ${esc(o.address)}, ${esc(o.pincode)} · 📞 ${esc(o.phone)}</div>
+    <div class="row"><select data-id="${esc(o.id)}" aria-label="Order status">${STATUSES.map(s => `<option${s === o.status ? ' selected' : ''}>${s}</option>`).join('')}</select>
+    ${ph.length === 10 ? `<a class="wa" href="https://wa.me/91${ph}?text=${encodeURIComponent('Hi ' + o.name + ', this is Zivora about your order ' + o.id + '.')}" target="_blank" rel="noopener">WhatsApp customer</a>` : ''}</div>
+  </article>`;
+  }).join('') || '<p>No orders here yet.</p>';
+}
+
+$('login').addEventListener('submit', e => { e.preventDefault(); key = $('key').value.trim(); load(); });
+$('refresh').addEventListener('click', () => load());
+$('logout').addEventListener('click', () => { key = ''; try { sessionStorage.removeItem('zv-admin'); } catch (e) {} $('key').value = ''; showLogin(); });
+$('q').addEventListener('input', draw);
+$('filter').addEventListener('change', draw);
+$('list').addEventListener('change', e => { const s = e.target.closest('select[data-id]'); if (s) load({action: 'status', id: s.dataset.id, status: s.value}); });
+if (key) load();
+}
+</script>
+</body>
+</html>
